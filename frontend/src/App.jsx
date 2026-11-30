@@ -7,7 +7,7 @@ import ExplorePage from './pages/ExplorePage';
 import ClustersPage from './pages/ClustersPage';
 import EvaluationPage from './pages/EvaluationPage';
 import AboutPage from './pages/AboutPage';
-import { fetchHealth } from './services/api';
+import { fetchHealth, API_BASE_URL } from './services/api';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 export default function App() {
@@ -40,7 +40,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <AlertCircle className="w-3.5 h-3.5 text-teal-400 shrink-0" />
             <span>
-              Backend server disconnected (expected at <code>http://127.0.0.1:8000</code>). Run <code>python -m uvicorn main:app --reload</code> in the <code>backend/</code> directory.
+              Backend server disconnected (expected at <code>{API_BASE_URL}</code>). If hosted on Render free tier, it may be waking up—click Retry in a few seconds.
             </span>
           </div>
           <button
