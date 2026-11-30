@@ -100,7 +100,7 @@ export default function AboutPage() {
               <span>Cosine Similarity Search & Recommendations</span>
             </div>
             <p className="text-xs text-secondary leading-relaxed pl-7">
-              Queries are projected into the fitted TF-IDF vector space, and <strong>Cosine Similarity</strong> [cos(&theta;) = (u &middot; v) / (||u|| ||v||)] calculates angular distances against all 500 documents. Nearest neighbors generate related resource recommendations for every catalog record.
+              Queries are projected into the fitted TF-IDF vector space, and <strong>Cosine Similarity</strong> [cos(&theta;) = (u &middot; v) / (||u|| ||v||)] calculates angular distances against all catalog documents. Nearest neighbors generate related resource recommendations for every catalog record.
             </p>
           </div>
 

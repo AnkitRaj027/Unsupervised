@@ -74,13 +74,13 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
   const hasActiveFilters = query || selectedTopic || selectedAudience || selectedReadingLevel || selectedContentType || selectedComplexity;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-fade-in">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-fade-in text-primary">
       {/* Search & Filter Control Panel */}
-      <div className="bg-white rounded-lg p-5 border border-slate-200 shadow-subtle space-y-4">
+      <div className="bg-dark-card rounded-md p-4 border border-dark-border shadow-card space-y-3.5">
         {/* Main Search Row */}
-        <div className="flex flex-col md:flex-row gap-3">
+        <div className="flex flex-col md:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 stroke-[2]" />
+            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search concepts, topics, or keywords (e.g. 'albedo', 'tundra food web', 'salinity')..."
@@ -89,25 +89,25 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
                 setQuery(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-9 pr-8 py-2 rounded-md border border-slate-200 focus:outline-none focus:border-navy-700 text-xs sm:text-sm text-slate-800 placeholder-slate-400"
+              className="w-full pl-9 pr-8 py-2 rounded bg-dark-bg border border-dark-border text-xs sm:text-sm text-primary placeholder-muted focus:outline-none focus:border-teal-500 font-sans"
             />
             {query && (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-primary"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
 
           {/* Sort By Dropdown */}
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-slate-400 shrink-0" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-muted shrink-0" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-2.5 py-2 rounded-md border border-slate-200 bg-white text-xs text-slate-700 focus:outline-none focus:border-navy-700"
+              className="px-2.5 py-2 rounded bg-dark-bg border border-dark-border text-xs text-secondary focus:outline-none focus:border-teal-500 font-mono"
             >
               <option value="default">Default Catalog Order</option>
               {query && <option value="relevance">Similarity Relevance</option>}
@@ -120,10 +120,10 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
             {hasActiveFilters && (
               <button
                 onClick={handleResetFilters}
-                className="flex items-center gap-1 px-2.5 py-2 rounded-md border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                className="flex items-center gap-1 px-2.5 py-2 rounded bg-dark-bg border border-dark-border hover:bg-dark-border text-secondary hover:text-primary text-xs font-mono transition-colors"
                 title="Reset all filters"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+                <RotateCcw className="w-3 h-3 text-muted" />
                 <span className="hidden sm:inline">Reset</span>
               </button>
             )}
@@ -131,14 +131,14 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
         </div>
 
         {/* Filter Dropdowns Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 pt-3 border-t border-slate-100 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 pt-2.5 border-t border-dark-border text-xs">
           {/* Topic */}
           <div>
-            <label className="block text-[10px] uppercase font-mono text-slate-400 mb-1">Discipline</label>
+            <label className="block text-[10px] uppercase font-mono text-muted mb-1">Discipline</label>
             <select
               value={selectedTopic}
               onChange={(e) => { setSelectedTopic(e.target.value); setPage(1); }}
-              className="w-full p-1.5 rounded border border-slate-200 bg-white text-slate-700 truncate focus:border-navy-700"
+              className="w-full p-1.5 rounded bg-dark-bg border border-dark-border text-secondary truncate focus:border-teal-500"
             >
               <option value="">All Topics (10)</option>
               {filterOptions.topics.map((t) => (
@@ -149,11 +149,11 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
 
           {/* Audience */}
           <div>
-            <label className="block text-[10px] uppercase font-mono text-slate-400 mb-1">Audience</label>
+            <label className="block text-[10px] uppercase font-mono text-muted mb-1">Audience</label>
             <select
               value={selectedAudience}
               onChange={(e) => { setSelectedAudience(e.target.value); setPage(1); }}
-              className="w-full p-1.5 rounded border border-slate-200 bg-white text-slate-700 capitalize focus:border-navy-700"
+              className="w-full p-1.5 rounded bg-dark-bg border border-dark-border text-secondary capitalize focus:border-teal-500"
             >
               <option value="">All Audiences (5)</option>
               {filterOptions.target_audiences.map((a) => (
@@ -164,11 +164,11 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
 
           {/* Reading Level */}
           <div>
-            <label className="block text-[10px] uppercase font-mono text-slate-400 mb-1">Reading Tier</label>
+            <label className="block text-[10px] uppercase font-mono text-muted mb-1">Reading Tier</label>
             <select
               value={selectedReadingLevel}
               onChange={(e) => { setSelectedReadingLevel(e.target.value); setPage(1); }}
-              className="w-full p-1.5 rounded border border-slate-200 bg-white text-slate-700 capitalize focus:border-navy-700"
+              className="w-full p-1.5 rounded bg-dark-bg border border-dark-border text-secondary capitalize focus:border-teal-500"
             >
               <option value="">All Tiers (3)</option>
               {filterOptions.reading_levels.map((lvl) => (
@@ -179,11 +179,11 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
 
           {/* Content Type */}
           <div>
-            <label className="block text-[10px] uppercase font-mono text-slate-400 mb-1">Format</label>
+            <label className="block text-[10px] uppercase font-mono text-muted mb-1">Format</label>
             <select
               value={selectedContentType}
               onChange={(e) => { setSelectedContentType(e.target.value); setPage(1); }}
-              className="w-full p-1.5 rounded border border-slate-200 bg-white text-slate-700 focus:border-navy-700"
+              className="w-full p-1.5 rounded bg-dark-bg border border-dark-border text-secondary focus:border-teal-500"
             >
               <option value="">All Formats (5)</option>
               {filterOptions.content_types.map((ct) => (
@@ -194,11 +194,11 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
 
           {/* Complexity */}
           <div>
-            <label className="block text-[10px] uppercase font-mono text-slate-400 mb-1">Complexity</label>
+            <label className="block text-[10px] uppercase font-mono text-muted mb-1">Complexity</label>
             <select
               value={selectedComplexity}
               onChange={(e) => { setSelectedComplexity(e.target.value); setPage(1); }}
-              className="w-full p-1.5 rounded border border-slate-200 bg-white text-slate-700 focus:border-navy-700"
+              className="w-full p-1.5 rounded bg-dark-bg border border-dark-border text-secondary focus:border-teal-500"
             >
               <option value="">All Levels (1-5)</option>
               {[1, 2, 3, 4, 5].map((lvl) => (
@@ -210,36 +210,36 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
 
         {/* Active Filter Chips */}
         {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-xs">
-            <span className="text-[11px] text-slate-400 font-mono mr-1">Active:</span>
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-dark-border text-xs">
+            <span className="text-[11px] text-muted font-mono mr-1">Active:</span>
             {selectedTopic && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ice-100 text-navy-800 text-[11px] font-medium border border-ice-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-bg text-teal-400 text-[11px] font-mono border border-teal-500/30">
                 Topic: {selectedTopic}
-                <X className="w-3 h-3 cursor-pointer" onClick={() => setSelectedTopic('')} />
+                <X className="w-3 h-3 cursor-pointer hover:text-white" onClick={() => setSelectedTopic('')} />
               </span>
             )}
             {selectedAudience && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ice-100 text-navy-800 text-[11px] font-medium border border-ice-200 capitalize">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-bg text-teal-400 text-[11px] font-mono border border-teal-500/30 capitalize">
                 Audience: {selectedAudience}
-                <X className="w-3 h-3 cursor-pointer" onClick={() => setSelectedAudience('')} />
+                <X className="w-3 h-3 cursor-pointer hover:text-white" onClick={() => setSelectedAudience('')} />
               </span>
             )}
             {selectedReadingLevel && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ice-100 text-navy-800 text-[11px] font-medium border border-ice-200 capitalize">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-bg text-teal-400 text-[11px] font-mono border border-teal-500/30 capitalize">
                 Tier: {selectedReadingLevel}
-                <X className="w-3 h-3 cursor-pointer" onClick={() => setSelectedReadingLevel('')} />
+                <X className="w-3 h-3 cursor-pointer hover:text-white" onClick={() => setSelectedReadingLevel('')} />
               </span>
             )}
             {selectedContentType && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ice-100 text-navy-800 text-[11px] font-medium border border-ice-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-bg text-teal-400 text-[11px] font-mono border border-teal-500/30">
                 Format: {selectedContentType}
-                <X className="w-3 h-3 cursor-pointer" onClick={() => setSelectedContentType('')} />
+                <X className="w-3 h-3 cursor-pointer hover:text-white" onClick={() => setSelectedContentType('')} />
               </span>
             )}
             {selectedComplexity && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-ice-100 text-navy-800 text-[11px] font-medium border border-ice-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-dark-bg text-teal-400 text-[11px] font-mono border border-teal-500/30">
                 Complexity: Level {selectedComplexity}
-                <X className="w-3 h-3 cursor-pointer" onClick={() => setSelectedComplexity('')} />
+                <X className="w-3 h-3 cursor-pointer hover:text-white" onClick={() => setSelectedComplexity('')} />
               </span>
             )}
           </div>
@@ -247,10 +247,10 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
       </div>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-slate-500 font-mono px-1">
+      <div className="flex items-center justify-between text-xs text-muted font-mono px-0.5">
         <div>
-          Showing <strong>{resourcesData.total}</strong> matching resources
-          {query && <span> for "<strong>{query}</strong>"</span>}
+          Showing <strong className="text-primary">{resourcesData.total}</strong> matching resources
+          {query && <span> for "<span className="text-teal-400">{query}</span>"</span>}
         </div>
         <div>
           Page {page} of {resourcesData.total_pages || 1}
@@ -261,26 +261,26 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="bg-white rounded-lg border border-slate-200 p-5 space-y-3 animate-pulse">
-              <div className="h-3 w-20 bg-slate-200 rounded" />
-              <div className="h-5 w-3/4 bg-slate-200 rounded" />
-              <div className="h-3 w-28 bg-slate-200 rounded" />
-              <div className="h-10 w-full bg-slate-100 rounded" />
+            <div key={i} className="bg-dark-card rounded-md border border-dark-border p-4 space-y-3 animate-pulse">
+              <div className="h-3 w-20 bg-dark-bg rounded" />
+              <div className="h-4 w-3/4 bg-dark-bg rounded" />
+              <div className="h-3 w-24 bg-dark-bg rounded" />
+              <div className="h-10 w-full bg-dark-bg/60 rounded" />
             </div>
           ))}
         </div>
       ) : resourcesData.items.length === 0 ? (
-        <div className="bg-white rounded-lg p-10 text-center border border-slate-200 space-y-3">
-          <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
-            <Search className="w-5 h-5 stroke-[1.75]" />
+        <div className="bg-dark-card rounded-md p-10 text-center border border-dark-border space-y-3">
+          <div className="w-9 h-9 rounded bg-dark-bg text-muted flex items-center justify-center mx-auto">
+            <Search className="w-4 h-4 stroke-[1.75]" />
           </div>
-          <h3 className="font-semibold text-slate-900 text-sm">No matching resources found</h3>
-          <p className="text-slate-500 text-xs max-w-sm mx-auto">
+          <h3 className="font-semibold text-primary text-sm">No matching resources found</h3>
+          <p className="text-secondary text-xs max-w-sm mx-auto">
             Try adjusting your search terms or clearing some filters to explore more of the polar science collection.
           </p>
           <button
             onClick={handleResetFilters}
-            className="px-3 py-1.5 rounded bg-navy-800 text-white font-medium text-xs transition-colors"
+            className="px-3 py-1.5 rounded bg-teal-500 text-dark-bg font-semibold text-xs transition-colors"
           >
             Clear Filters
           </button>
@@ -303,20 +303,20 @@ export default function ExplorePage({ initialQuery = '', initialFilters = {} }) 
           <button
             disabled={page <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="flex items-center gap-1 px-3 py-1.5 rounded border border-slate-200 bg-white text-xs font-mono text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-1 px-3 py-1.5 rounded border border-dark-border bg-dark-card text-xs font-mono text-secondary hover:text-primary hover:bg-dark-border disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             <span>Prev</span>
           </button>
 
-          <span className="text-xs font-mono text-slate-500 px-3">
+          <span className="text-xs font-mono text-muted px-3">
             {page} / {resourcesData.total_pages}
           </span>
 
           <button
             disabled={page >= resourcesData.total_pages}
             onClick={() => setPage((p) => Math.min(resourcesData.total_pages, p + 1))}
-            className="flex items-center gap-1 px-3 py-1.5 rounded border border-slate-200 bg-white text-xs font-mono text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-1 px-3 py-1.5 rounded border border-dark-border bg-dark-card text-xs font-mono text-secondary hover:text-primary hover:bg-dark-border disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <span>Next</span>
             <ChevronRight className="w-3.5 h-3.5" />

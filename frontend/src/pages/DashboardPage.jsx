@@ -91,7 +91,7 @@ export default function DashboardPage() {
         <div className="bg-dark-card p-4 rounded-md border border-dark-border shadow-card">
           <span className="text-[10px] font-mono uppercase text-muted block">Disciplines</span>
           <div className="text-2xl font-bold text-teal-400 mt-1">{stats.total_topics}</div>
-          <p className="text-[11px] text-secondary mt-0.5">50 items per discipline</p>
+          <p className="text-[11px] text-secondary mt-0.5">23 to 47 items per domain</p>
         </div>
 
         <div className="bg-dark-card p-4 rounded-md border border-dark-border shadow-card">
@@ -115,7 +115,7 @@ export default function DashboardPage() {
             <h3 className="font-semibold text-primary text-xs uppercase tracking-wider font-mono">
               Topic Distribution (10 Disciplines)
             </h3>
-            <span className="text-[11px] text-muted font-mono">50 items each</span>
+            <span className="text-[11px] text-muted font-mono">23–47 items</span>
           </div>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -170,7 +170,7 @@ export default function DashboardPage() {
             <h3 className="font-semibold text-primary text-xs uppercase tracking-wider font-mono">
               Audience Categories (5 Demographics)
             </h3>
-            <span className="text-[11px] text-muted font-mono">100 items each</span>
+            <span className="text-[11px] text-muted font-mono">56–83 items</span>
           </div>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
@@ -193,7 +193,7 @@ export default function DashboardPage() {
             <h3 className="font-semibold text-primary text-xs uppercase tracking-wider font-mono">
               Complexity Scale (Level 1 to 5)
             </h3>
-            <span className="text-[11px] text-muted font-mono">100 items each</span>
+            <span className="text-[11px] text-muted font-mono">63–78 items</span>
           </div>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">

@@ -570,3 +570,29 @@ Real scientific portals and repositories never have mathematically flat distribu
 ### 2. Actual Results
 - Git working tree is completely clean.
 - Remote repository is in sync with local branch `master`.
+
+
+---
+
+## Stage 11: UI Consistency Alignment & Interactive 2D Semantic Cluster Map
+
+### 1. What Was Implemented
+- **UI & Metric Consistency Fixes:**
+  - Updated `LandingPage.jsx`, `DashboardPage.jsx`, `EvaluationPage.jsx`, `AboutPage.jsx`, and `README.md` to reflect the authentic 354-resource imbalanced dataset counts (23–47 items per discipline, 56–83 per audience).
+  - Updated `ExplorePage.jsx` from legacy light-mode utility classes to the dark scientific theme (`#0B1019` background, `#151E2B` cards, `#263244` borders, `#14B8A6` teal accents).
+- **2D Semantic Cluster Map (Backend + Frontend):**
+  - Added `PolarClusterModel._compute_2d_projection()` in `backend/ml/clustering.py` using `TruncatedSVD(n_components=30)` followed by `TSNE(n_components=2)` on the 1500-D TF-IDF matrix.
+  - Added `ClusterMapPoint`, `ClusterCentroidPoint`, and `ClusterMapResponse` Pydantic schemas in `backend/models/schemas.py`.
+  - Added `PolarMLPipeline.get_cluster_map()` in `backend/ml/pipeline.py` and exposed `GET /api/clusters/map` in `backend/main.py`.
+  - Built `frontend/src/components/ClusterMap2D.jsx` with Recharts `ScatterChart` featuring 354 resource points, 10 white-bordered diamond centroid markers, interactive cluster filter pills, keyword/title highlighting, hover tooltips, and click-to-open `ResourceDetailModal`.
+  - Integrated `ClusterMap2D` into `frontend/src/pages/ClustersPage.jsx` and added `fetchClusterMap()` in `frontend/src/services/api.js`.
+  - Extended `backend/tests/test_api.py` to validate `/api/clusters/map`.
+
+### 2. Why It Was Needed
+- After rebalancing the dataset to 354 records, remaining references to flat 50/500 counts and light-mode classes needed alignment across the UI.
+- A 2D semantic map makes unsupervised K-Means clustering tangible for students, educators, and evaluators by visualizing cluster separation, overlap, and individual resource neighborhoods directly in the browser.
+
+### 3. Testing Performed
+- Executed `python -m pytest backend/tests -v`: all 3 test modules (`test_api.py`, `test_ml_pipeline.py`, `test_schemas.py`) passed in 19.47s, including `/api/clusters/map` (354 points, 10 centroids).
+- Executed `npm run build` in `frontend/`: 2,148 modules transformed cleanly in 17.90s with exit code 0.
+- Verified live `/api/clusters/map` response (`TruncatedSVD (30-D) + t-SNE (2-D)`, `354` points) and frontend rendering on `http://localhost:5173/`.

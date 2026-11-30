@@ -68,6 +68,13 @@ def test_all_api_endpoints():
     assert len(clusters[0].top_keywords) > 0
     print(f"✓ /api/clusters passed ({len(clusters)} clusters generated).")
 
+    # 8b. 2D Cluster Map
+    cluster_map = main.get_cluster_map()
+    assert cluster_map.total_points == 354
+    assert len(cluster_map.points) == 354
+    assert len(cluster_map.centroids) == 10
+    print(f"✓ /api/clusters/map passed ({cluster_map.method}, {cluster_map.total_points} points).")
+
     # 9. Evaluation
     eval_metrics = main.get_model_evaluation()
     assert eval_metrics["silhouette_score"] > 0.15

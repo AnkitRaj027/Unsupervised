@@ -12,6 +12,7 @@ from models.schemas import (
     ResourceListResponse,
     FilterOptions,
     ClusterSummary,
+    ClusterMapResponse,
     EvaluationMetrics,
     DashboardStats,
 )
@@ -122,6 +123,15 @@ def get_clusters():
     """
     pipeline = get_pipeline()
     return pipeline.get_cluster_summaries()
+
+@app.get("/api/clusters/map", response_model=ClusterMapResponse, tags=["Thematic Exploration"])
+def get_cluster_map():
+    """
+    Returns 2D projected coordinates (TruncatedSVD + t-SNE) of all resources
+    and cluster centroids for interactive scatter map visualization.
+    """
+    pipeline = get_pipeline()
+    return pipeline.get_cluster_map()
 
 @app.get("/api/evaluation", tags=["Evaluation & Methodology"])
 def get_model_evaluation():

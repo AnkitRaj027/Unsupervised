@@ -39,6 +39,32 @@ class ClusterSummary(BaseModel):
     coherence_score: float
     resources: List[Resource]
 
+class ClusterMapPoint(BaseModel):
+    resource_id: str
+    title: str
+    topic: str
+    reading_level: str
+    target_audience: str
+    scientific_complexity: int
+    cluster_id: int
+    cluster_label: str
+    x: float
+    y: float
+
+class ClusterCentroidPoint(BaseModel):
+    cluster_id: int
+    name: str
+    dominant_topic: str
+    size: int
+    x: float
+    y: float
+
+class ClusterMapResponse(BaseModel):
+    method: str
+    total_points: int
+    points: List[ClusterMapPoint]
+    centroids: List[ClusterCentroidPoint]
+
 class EvaluationMetrics(BaseModel):
     silhouette_score: float
     cluster_coherence: float

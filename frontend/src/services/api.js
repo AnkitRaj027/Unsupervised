@@ -47,6 +47,11 @@ export const fetchClusters = async () => {
   return response.data;
 };
 
+export const fetchClusterMap = async () => {
+  const response = await apiClient.get('/clusters/map');
+  return response.data;
+};
+
 export const fetchEvaluation = async () => {
   const response = await apiClient.get('/evaluation');
   return response.data;

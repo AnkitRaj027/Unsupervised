@@ -8,7 +8,15 @@ from ml.preprocessor import compute_readability_metrics
 from ml.clustering import PolarClusterModel
 from ml.search import PolarSearchEngine
 from ml.evaluation import evaluate_clustering_performance
-from models.schemas import Resource, ClusterSummary, EvaluationMetrics, DashboardStats
+from models.schemas import (
+    Resource,
+    ClusterSummary,
+    ClusterMapPoint,
+    ClusterCentroidPoint,
+    ClusterMapResponse,
+    EvaluationMetrics,
+    DashboardStats,
+)
 
 class PolarMLPipeline:
     _instance: Optional["PolarMLPipeline"] = None
@@ -242,6 +250,51 @@ class PolarMLPipeline:
                 resources=sample_resources
             ))
         return results
+
+    def get_cluster_map(self) -> ClusterMapResponse:
+        """
+        Returns 2D projected coordinates for every resource and cluster centroid.
+        """
+        if not self.is_initialized:
+            self.initialize()
+
+        coords = self.cluster_model.coords_2d
+        points: List[ClusterMapPoint] = []
+        for idx, row in self.df.iterrows():
+            points.append(ClusterMapPoint(
+                resource_id=row["resource_id"],
+                title=row["title"],
+                topic=row["topic"],
+                reading_level=row["reading_level"],
+                target_audience=row["target_audience"],
+                scientific_complexity=int(row["scientific_complexity"]),
+                cluster_id=int(row["cluster_id"]),
+                cluster_label=str(row["cluster_label"]),
+                x=round(float(coords[idx, 0]), 4),
+                y=round(float(coords[idx, 1]), 4),
+            ))
+
+        centroids: List[ClusterCentroidPoint] = []
+        for summary in self.cluster_model.get_cluster_summary():
+            c_id = summary["cluster_id"]
+            c_indices = np.where(self.cluster_model.cluster_labels == c_id)[0]
+            cx = float(np.mean(coords[c_indices, 0])) if len(c_indices) > 0 else 0.0
+            cy = float(np.mean(coords[c_indices, 1])) if len(c_indices) > 0 else 0.0
+            centroids.append(ClusterCentroidPoint(
+                cluster_id=c_id,
+                name=summary["name"],
+                dominant_topic=summary["dominant_topic"],
+                size=summary["size"],
+                x=round(cx, 4),
+                y=round(cy, 4),
+            ))
+
+        return ClusterMapResponse(
+            method=self.cluster_model.projection_method,
+            total_points=len(points),
+            points=points,
+            centroids=centroids,
+        )
 
     def get_filter_options(self) -> Dict[str, Any]:
         if not self.is_initialized:

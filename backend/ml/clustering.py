@@ -7,6 +7,8 @@ import pandas as pd
 from typing import Dict, List, Tuple, Any
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.cluster import KMeans
+from sklearn.decomposition import TruncatedSVD
+from sklearn.manifold import TSNE
 from sklearn.metrics import silhouette_score
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -38,6 +40,8 @@ class PolarClusterModel:
         self.tfidf_matrix = None
         self.cluster_labels = []
         self.cluster_metadata = {}
+        self.coords_2d = None
+        self.projection_method = "TruncatedSVD + t-SNE"
 
     def fit(self, df: pd.DataFrame) -> "PolarClusterModel":
         """
@@ -53,9 +57,41 @@ class PolarClusterModel:
         self.cluster_labels = self.kmeans.fit_predict(self.tfidf_matrix)
         self.is_fitted = True
         
+        # Compute 2D projection for interactive cluster visualization
+        self._compute_2d_projection()
+        
         # Build metadata, coherence, and labels for each cluster
         self._build_cluster_metadata(df)
         return self
+
+    def _compute_2d_projection(self):
+        """
+        Projects 1500-D TF-IDF vectors into 2D coordinates using TruncatedSVD (30-D)
+        followed by t-SNE for clean visual cluster separation.
+        """
+        n_samples, n_features = self.tfidf_matrix.shape
+        if n_samples < 5 or n_features < 2:
+            self.coords_2d = np.zeros((n_samples, 2))
+            self.projection_method = "Fallback"
+            return
+
+        svd_dim = min(30, n_samples - 1, n_features - 1)
+        if svd_dim >= 2:
+            svd = TruncatedSVD(n_components=svd_dim, random_state=self.random_state)
+            reduced = svd.fit_transform(self.tfidf_matrix)
+        else:
+            reduced = self.tfidf_matrix.toarray()
+
+        perplexity = min(30, max(2, (n_samples - 1) // 3))
+        tsne = TSNE(
+            n_components=2,
+            perplexity=perplexity,
+            random_state=self.random_state,
+            init="pca",
+            learning_rate="auto"
+        )
+        self.coords_2d = tsne.fit_transform(reduced)
+        self.projection_method = f"TruncatedSVD ({svd_dim}-D) + t-SNE (2-D)"
 
     def _build_cluster_metadata(self, df: pd.DataFrame):
         cos_matrix = cosine_similarity(self.tfidf_matrix)

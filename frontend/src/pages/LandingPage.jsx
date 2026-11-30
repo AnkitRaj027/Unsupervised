@@ -125,7 +125,7 @@ export default function LandingPage({ setActivePage }) {
           <div className="p-3.5 rounded bg-dark-card border border-dark-border">
             <span className="text-[10px] font-mono uppercase text-muted block">Disciplines</span>
             <div className="text-xl font-bold text-teal-400 mt-0.5">10</div>
-            <p className="text-[11px] text-secondary">50 per domain</p>
+            <p className="text-[11px] text-secondary">23 to 47 per discipline</p>
           </div>
 
           <div className="p-3.5 rounded bg-dark-card border border-dark-border">

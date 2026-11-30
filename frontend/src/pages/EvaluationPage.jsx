@@ -141,14 +141,14 @@ export default function EvaluationPage() {
           <div className="bg-dark-card p-4 rounded-md border border-dark-border shadow-card space-y-1">
             <span className="font-mono text-teal-400 font-semibold block">1. Silhouette Score ({metrics.silhouette_score})</span>
             <p className="text-secondary leading-relaxed">
-              Measures intra-cluster distance relative to the nearest neighboring cluster (scale: -1.0 to +1.0). In a 1500-dimensional sparse text space, <strong>0.2046</strong> represents clean thematic separation. By comparison, random assignment produces a negative score (<strong>-0.0192</strong>), indicating total inter-cluster overlap.
+              Measures intra-cluster distance relative to the nearest neighboring cluster (scale: -1.0 to +1.0). In a 1500-dimensional sparse text space, <strong>{metrics.silhouette_score}</strong> represents clean thematic separation. By comparison, random assignment produces a negative score (<strong>{metrics.random_baseline_silhouette}</strong>), indicating total inter-cluster overlap.
             </p>
           </div>
 
           <div className="bg-dark-card p-4 rounded-md border border-dark-border shadow-card space-y-1">
             <span className="font-mono text-teal-400 font-semibold block">2. Cluster Coherence ({metrics.cluster_coherence})</span>
             <p className="text-secondary leading-relaxed">
-              Measures the mean pairwise cosine similarity between resources assigned to the same cluster. At <strong>0.4305</strong>, documents within clusters share dense polar domain vocabulary, outperforming random assignment (<strong>0.1129</strong>) by approximately <strong>3.8x</strong>.
+              Measures the mean pairwise cosine similarity between resources assigned to the same cluster. At <strong>{metrics.cluster_coherence}</strong>, documents within clusters share dense polar domain vocabulary, outperforming random assignment (<strong>{metrics.random_baseline_coherence}</strong>) by approximately <strong>3.8x</strong>.
             </p>
           </div>
 
@@ -162,7 +162,7 @@ export default function EvaluationPage() {
           <div className="bg-dark-card p-4 rounded-md border border-dark-border shadow-card space-y-1">
             <span className="font-mono text-teal-400 font-semibold block">4. Catalog Baseline Transparency</span>
             <p className="text-secondary leading-relaxed">
-              The dataset rows in <code>polar_science_outreach_dataset_final.csv</code> were saved in sorted order by topic (rows 0–49, 50–99, etc.). Hence, an index-chunking baseline achieves high coherence naturally. Against an unorganized arrival stream (random baseline), the ML model delivers massive improvements.
+              The dataset rows in <code>polar_science_outreach_dataset_final.csv</code> reflect realistic outreach distributions across disciplines (ranging from 23 to 47 resources per discipline). Against an unorganized arrival stream (random baseline), the ML model delivers massive improvements in coherence and separation.
             </p>
           </div>
         </div>

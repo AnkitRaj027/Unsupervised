@@ -1,21 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { Layers, Compass, ArrowRight } from 'lucide-react';
-import { fetchClusters } from '../services/api';
+import { fetchClusters, fetchClusterMap } from '../services/api';
+import ClusterMap2D from '../components/ClusterMap2D';
 import ResourceDetailModal from '../components/ResourceDetailModal';
 
 export default function ClustersPage({ onSelectCluster }) {
   const [clusters, setClusters] = useState([]);
+  const [clusterMap, setClusterMap] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedResourceId, setSelectedResourceId] = useState(null);
 
   useEffect(() => {
-    fetchClusters()
-      .then((data) => {
-        setClusters(data);
+    Promise.all([fetchClusters(), fetchClusterMap()])
+      .then(([clustersData, mapData]) => {
+        setClusters(clustersData);
+        setClusterMap(mapData);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch(() => {
         setError('Failed to load clusters from backend.');
         setLoading(false);
       });
@@ -53,6 +56,12 @@ export default function ClustersPage({ onSelectCluster }) {
           Discovered automatically by K-Means ($k=10$) on 1500-D TF-IDF text features. Centroids identify the most influential scientific terminology without manual annotation.
         </p>
       </div>
+
+      {/* 2D Semantic Cluster Map */}
+      <ClusterMap2D
+        mapData={clusterMap}
+        onSelectResource={(id) => setSelectedResourceId(id)}
+      />
 
       {/* Cluster Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

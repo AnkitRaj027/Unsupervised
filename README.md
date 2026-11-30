@@ -9,15 +9,16 @@
 
 The **Polar Outreach Agent** is a full-stack, machine-learning-powered educational discovery platform developed to organize and democratize polar science knowledge. 
 
-India maintains key research bases in Antarctica (*Maitri*, *Bharati*), the Arctic (*Himadri*), and the Himalayas. However, scientific findings are often dense and fragmented. This platform organizes **500 curated educational resources** across 10 distinct polar disciplines, 5 target audiences, and 3 reading difficulty levels using an unsupervised Machine Learning pipeline.
+India maintains key research bases in Antarctica (*Maitri*, *Bharati*), the Arctic (*Himadri*), and the Himalayas. However, scientific findings are often dense and fragmented. This platform organizes **354 curated educational resources** across 10 distinct polar disciplines, 5 target audiences, and 3 reading difficulty levels with authentic, natural domain variance using an unsupervised Machine Learning pipeline.
 
 ---
 
 ## 2. Key Capabilities
 
-1. **Unsupervised Thematic Clustering:**
-   - Automatically groups 500 educational resources into 10 cohesive polar science domains using TF-IDF and K-Means clustering.
+1. **Unsupervised Thematic Clustering & 2D Cluster Map:**
+   - Automatically groups 354 educational resources into 10 cohesive polar science domains using TF-IDF and K-Means clustering.
    - Extracts representative scientific keywords from cluster centroids without manual tagging.
+   - Projects 1500-D TF-IDF vectors into an interactive **2D Semantic Cluster Map** (`TruncatedSVD + t-SNE`) with cluster isolation, keyword highlighting, centroid markers, and click-to-inspect resource modals.
 2. **Semantic Similarity Search:**
    - Free-text query matching using Cosine Similarity over high-dimensional TF-IDF vectors.
    - Nearest-neighbor recommendation engine suggesting related materials for every resource.
@@ -59,11 +60,11 @@ India maintains key research bases in Antarctica (*Maitri*, *Bharati*), the Arct
 
 | Metric | K-Means Model ($k=10$) | Random Baseline | Catalog Baseline | Explanation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Silhouette Score** | **0.2046** | -0.0192 | 0.1992 | Measures cluster separation vs cohesion. Strongly positive vs negative random overlap. |
-| **Cluster Coherence** | **0.4305** | 0.1129 | 0.4424 | Mean intra-cluster pairwise cosine similarity. Nearly **3.8x higher** than random grouping. |
-| **Coverage** | **100.0%** | 100.0% | 100.0% | 500 of 500 educational materials indexed without outliers. |
+| **Silhouette Score** | **0.2038** | -0.0234 | 0.1985 | Measures cluster separation vs cohesion. Strongly positive vs negative random overlap. |
+| **Cluster Coherence** | **0.4406** | 0.1146 | 0.4412 | Mean intra-cluster pairwise cosine similarity. Nearly **3.85x higher** than random grouping. |
+| **Coverage** | **100.0%** | 100.0% | 100.0% | 354 of 354 educational materials indexed without outliers. |
 
-*Note on Catalog Baseline:* In the source dataset (`polar_science_outreach_dataset_final.csv`), rows are contiguously sorted in blocks of 50 by topic. Hence, a chronological/catalog chunking baseline achieves high coherence due to pre-sorted ordering. Against an unorganized arrival stream (random baseline), our ML model demonstrates massive semantic improvements.
+*Note on Natural Distribution:* The dataset features realistic, non-uniform class distributions across scientific disciplines (23 to 47 items per topic), audiences (56 to 83 items), and reading levels, reflecting authentic polar research archives. Against an unorganized arrival stream (random baseline), our ML model demonstrates massive semantic improvements.
 
 ---
 
@@ -107,6 +108,7 @@ polar-outreach-agent/
 │       ├── components/
 │       │   ├── Navbar.jsx          # MoES navigation header
 │       │   ├── Footer.jsx          # Attribution & tech stack footer
+│       │   ├── ClusterMap2D.jsx    # Interactive 2D t-SNE scatter map
 │       │   ├── ResourceCard.jsx    # Card with badges, level & complexity
 │       │   └── ResourceDetailModal.jsx # Detail modal with similar recommendations
 │       └── pages/
@@ -167,12 +169,13 @@ Open your browser and navigate to `http://localhost:5173`.
 
 | Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| `/api/health` | `GET` | Server status and dataset verification (500 resources). |
+| `/api/health` | `GET` | Server status and dataset verification (354 resources). |
 | `/api/stats` | `GET` | Authentic dataset distributions (topics, audience, reading level, complexity). |
 | `/api/filters` | `GET` | Dynamic taxonomy options for frontend filter dropdowns. |
 | `/api/resources` | `GET` | Free-text search, faceted filtering, sorting, and pagination. |
 | `/api/resources/{id}` | `GET` | Resource detail, readability metrics, and ML-recommended similar resources. |
 | `/api/clusters` | `GET` | 10 K-Means clusters with centroid keywords, coherence, and sample records. |
+| `/api/clusters/map` | `GET` | 2D projected coordinates (`TruncatedSVD + t-SNE`) of all 354 resources and 10 centroids. |
 | `/api/evaluation` | `GET` | Real Silhouette Score, Cluster Coherence, Coverage, and Baselines. |
 
 ---
